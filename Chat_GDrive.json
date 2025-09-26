@@ -1,0 +1,523 @@
+{
+  "name": "Chat_GDrive",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1376,
+        -544
+      ],
+      "id": "72096de8-21e6-4281-8538-d0d838c1df0c",
+      "name": "When chat message received",
+      "webhookId": "8fc3c367-17ee-4799-a468-794f429f2fa3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -1120,
+        -544
+      ],
+      "id": "c251f5eb-0e20-45de-8012-63f8bae1f099",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 50
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -1040,
+        -336
+      ],
+      "id": "cadb3462-57ac-4f87-bf32-4cec527e84d4",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "uzi6iBFeLuWJjTRo",
+          "name": "Chat_GDrive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Work with data from database. ",
+        "tableName": {
+          "__rl": true,
+          "value": "chatgdrive",
+          "mode": "list",
+          "cachedResultName": "chatgdrive"
+        },
+        "options": {
+          "queryName": "=match_chatgdrive"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -848,
+        -416
+      ],
+      "id": "ab7186ad-5697-44fc-b26e-d5ff1d511af7",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "5sBXjfBm39Cu7C99",
+          "name": "Chat_Gdrive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -848,
+        -288
+      ],
+      "id": "aa035a0e-75fb-4d8d-a03a-8297089bd2e6",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "3EYIMcqU9mW3Cobr",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -1216,
+        -336
+      ],
+      "id": "d9498719-dfb0-4b0e-bd54-b8113126b6a9",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "3EYIMcqU9mW3Cobr",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "triggerOn": "specificFile",
+        "fileToWatch": {
+          "__rl": true,
+          "value": "1pTuoAo02O_0qmgriRgXW_2NPmFtotoae",
+          "mode": "list",
+          "cachedResultName": "Nograi Room Description_qwen.docx",
+          "cachedResultUrl": "https://docs.google.com/document/d/1pTuoAo02O_0qmgriRgXW_2NPmFtotoae/edit?usp=drivesdk&ouid=115733205456710346037&rtpof=true&sd=true"
+        }
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1248,
+        -112
+      ],
+      "id": "a0ab72c8-31d4-41a8-b422-7d6029e9f977",
+      "name": "Google Drive Trigger Update",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "SDM9iKMOw2AVDGcq",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "triggerOn": "specificFile",
+        "fileToWatch": {
+          "__rl": true,
+          "value": "1pTuoAo02O_0qmgriRgXW_2NPmFtotoae",
+          "mode": "list",
+          "cachedResultName": "Nograi Room Description_qwen.docx",
+          "cachedResultUrl": "https://docs.google.com/document/d/1pTuoAo02O_0qmgriRgXW_2NPmFtotoae/edit?usp=drivesdk&ouid=115733205456710346037&rtpof=true&sd=true"
+        }
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1248,
+        96
+      ],
+      "id": "3ae8446c-d5f9-498f-bcce-0d32125859f8",
+      "name": "Google Drive Trigger Create",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "SDM9iKMOw2AVDGcq",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "chatgdrive",
+        "filterType": "string",
+        "filterString": "=metadata->>file_id=like.*{{$json.file_id}}*"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        32
+      ],
+      "id": "15ee99d5-b6bd-4a82-8fca-df5aab2257d5",
+      "name": "Delete a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "5sBXjfBm39Cu7C99",
+          "name": "Chat_Gdrive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Set Fields Id').item.json.file_id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -528,
+        32
+      ],
+      "id": "f744956e-86c2-4b94-86aa-c630c0576186",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "SDM9iKMOw2AVDGcq",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f7fb404-0a33-4b95-acdb-219a8312354c",
+              "name": "file_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -944,
+        32
+      ],
+      "id": "2aa761f4-b93b-44ab-b538-e0dd4ab845bd",
+      "name": "Set Fields Id"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        32
+      ],
+      "id": "3cf6dd26-12d5-47fb-bd7a-b01a6bc04156",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "chatgdrive",
+          "mode": "list",
+          "cachedResultName": "chatgdrive"
+        },
+        "options": {
+          "queryName": "match_chatgdrive"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -112,
+        32
+      ],
+      "id": "ea026ed1-3a38-45b3-99ab-b964c280bc28",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "5sBXjfBm39Cu7C99",
+          "name": "Chat_Gdrive"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        256
+      ],
+      "id": "a48ecfc6-e0f0-472d-93d0-f996bb7e82f4",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "3EYIMcqU9mW3Cobr",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "={{ $json.data }}",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        32,
+        240
+      ],
+      "id": "598439b5-2e3a-4a77-be48-44914bb621b5",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        128,
+        448
+      ],
+      "id": "023f477d-6ead-414b-ba9c-9e0b4567064b",
+      "name": "Recursive Character Text Splitter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger Update": {
+      "main": [
+        [
+          {
+            "node": "Set Fields Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger Create": {
+      "main": [
+        [
+          {
+            "node": "Set Fields Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a row": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields Id": {
+      "main": [
+        [
+          {
+            "node": "Delete a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6d26701d-1cf0-44cb-899e-f192faed400b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dd4f82e6a64b279d1ca8f73c3276d2d2f91250549863c63648b41f41afb969f9"
+  },
+  "id": "quzMzW22beBrzPjM",
+  "tags": []
+}
